@@ -12,7 +12,6 @@ public class Main {
     public static void main(String[] args) {
         SmartHome home = new SmartHome();
 
-        // Skapa och tänd enheter så utgångsläget syns tydligt
         BasicLight hallLight = new BasicLight("hall-tak", "Taklampa", "Hall");
         hallLight.turnOn();
         SmartLock frontDoor = new SmartLock("hall-ytterdorr", "Ytterdörr", "Hall", 85);
@@ -34,6 +33,9 @@ public class Main {
         SmartPlug coffeeMaker = new SmartPlug("kok-kaffe", "Kaffebryggare", "Kök");
         coffeeMaker.turnOn();
 
+        SmartBlind livingBlind= new SmartBlind("vardag-persienn", "Persienn", "Vardagsrum");
+        livingBlind.open();
+
         home.addDevice(hallLight);
         home.addDevice(frontDoor);
         home.addDevice(hallSensor);
@@ -44,6 +46,7 @@ public class Main {
         home.addDevice(bedThermo);
         home.addDevice(kitchenLight);
         home.addDevice(coffeeMaker);
+        home.addDevice(livingBlind);
 
         System.out.println("=== UTGÅNGSLÄGE ===");
         printHome(home);
